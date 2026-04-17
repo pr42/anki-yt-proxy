@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Proxy</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        iframe {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <iframe id="player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <script>
+        // Grab the video details from the URL Anki sends
+        const params = new URLSearchParams(window.location.search);
+        const v = params.get('v');
+        const start = params.get('start') || 0;
+        const end = params.get('end');
+
+        if (v) {
+            let src = `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&start=${start}`;
+            if (end) src += `&end=${end}`;
+            document.getElementById('player').src = src;
+        }
+    </script>
+</body>
+
+</html>
