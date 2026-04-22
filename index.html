@@ -19,7 +19,9 @@
         const end = parseInt(params.get('end')) || null;
 
         var tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
+        // To this:
+        tag.src = "https://www.youtube-nocookie.com/iframe_api";
+        
         var firstScriptTag = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
@@ -29,7 +31,7 @@
                 height: '100%',
                 width: '100%',
                 videoId: v,
-                playerVars: { 'playsinline': 1, 'autoplay': 1, 'start': start, 'end': end, 'origin': window.location.origin }
+                playerVars: { 'host': 'https://www.youtube-nocookie.com', 'playsinline': 1, 'autoplay': 1, 'start': start, 'end': end, 'origin': window.location.origin }
             });
         }
     </script>
