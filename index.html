@@ -5,7 +5,12 @@
     <style>
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; color: white; font-family: sans-serif; }
         #player { width: 100vw; height: 100vh; }
-        #login-helper { position: absolute; bottom: 10px; right: 10px; font-size: 10px; opacity: 0.3; text-decoration: none; color: white; border: 1px solid white; padding: 2px 5px; border-radius: 3px; }
+        #login-helper { 
+            position: absolute; bottom: 10px; right: 10px; 
+            font-size: 10px; opacity: 0.3; text-decoration: none; 
+            color: white; border: 1px solid white; padding: 2px 5px; 
+            border-radius: 3px; z-index: 10;
+        }
     </style>
 </head>
 <body>
@@ -14,12 +19,12 @@
 
     <script>
         const params = new URLSearchParams(window.location.search);
-        const v = params.get('v');
+        // We will call the variable 'v' to match the constructor below
+        const v = params.get('v'); 
         const start = parseInt(params.get('start')) || 0;
         const end = parseInt(params.get('end')) || null;
 
         var tag = document.createElement('script');
-        // To this:
         tag.src = "https://www.youtube-nocookie.com/iframe_api";
         
         var firstScriptTag = document.getElementsByTagName('script')[0];
@@ -30,8 +35,14 @@
             player = new YT.Player('player', {
                 height: '100%',
                 width: '100%',
-                videoId: v,
-                playerVars: { 'host': 'https://www.youtube-nocookie.com', 'playsinline': 1, 'autoplay': 1, 'start': start, 'end': end, 'origin': window.location.origin }
+                videoId: v, // This now matches the variable 'v' defined above
+                playerVars: { 
+                    'playsinline': 1, 
+                    'autoplay': 1, 
+                    'start': start, 
+                    'end': end, 
+                    'origin': window.location.origin 
+                }
             });
         }
     </script>
